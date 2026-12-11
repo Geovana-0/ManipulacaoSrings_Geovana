@@ -1,0 +1,191 @@
+<?php
+
+    $livro = file_get_contents ('alice_pt_br.txt');
+
+            if ($livro !== false) {
+
+            //echo $livro;
+
+            }
+
+//1. Exiba a quantidade de caracteres do nome, desconsiderando os espaços em branco. Utilize mb_strlen().
+
+//VARIAVEL RESERVA 
+$nome = "Chapeleiro Maluco";
+
+
+
+$nome_sem_espaço = "Chapeleiro Maluco";
+
+    $nome_sem_espaço = str_replace(" ", "",$nome_sem_espaço); //o que eu quero trocar, pelo o que, variavel onde ta 
+    $quantidade_de_caracteres = mb_strlen($nome_sem_espaço);
+
+echo " \n \033[1;31;40m1 - O nome Chapeleiro Maluco tem $quantidade_de_caracteres caracteres.\033[0m\n";
+
+
+
+//2. Exiba o nome completamente em letras maiúsculas. Utilize strtoupper().
+
+$nome_em_letras_maiusculas = strtoupper("Chapeleiro Maluco");
+
+echo "\n \033[1;31;40m2 - O nome Chapeleiro Maluco em letras maiusculas fica assim = $nome_em_letras_maiusculas\033[0m \n";
+
+
+//3. Exiba o nome completamente em letras minúsculas. Utilize strtolower()
+
+$nome_em_letras_minusculas = strtolower("Chapeleiro Maluco");
+
+echo "\n \033[1;31;40m3 - O nome Chapeleiro Maluco em letras minusculas fica assim = $nome_em_letras_minusculas\033[0m \n\n";
+
+
+//4. Exiba apenas o primeiro nome.
+
+$primeiro_nome_na_posicao_zero = explode(" ", "Chapeleiro Maluco");
+
+echo " \033[1;31;40m4 - O primeiro nome fica $primeiro_nome_na_posicao_zero[0].\033[0m \n\n";
+
+
+//5. Substitua todas as ocorrências da letra "a" pelo caractere "@".
+
+$nome_com_arroba = "Chapeleiro Maluco";
+
+$nome_com_arroba = str_replace ("a", "@", $nome_com_arroba);
+
+echo " \033[1;31;40m5 - O nome com arroba fica assim = $nome_com_arroba\033[0m \n\n";
+
+
+//6. Exiba o tamanho do livro em bytes e em caracteres. Utilize strlen() e mb_strlen(), respectivamente.
+
+    $bytes_do_livro = strlen ($livro);
+    $caracteres_do_livro = mb_strlen ($livro);
+
+        echo " \033[1;31;40m6 - A quantidade de bytes do livro é $bytes_do_livro.\033[0m\n";
+        echo " \033[1;31;40m6 - A quantidade de caracteres do livro é $caracteres_do_livro.\033[0m\n\n";
+
+
+//7. Para reflexão: por que a quantidade de bytes e a quantidade de caracteres são diferentes?
+
+echo " \033[1;31;40m7 - Porque os bytes, que são compostos por 8 bits, formam cada caractere. Em um caractere acentuado, por exemplo, pode ocupar 2 bytes.\033[0m\n\n";
+
+//8. Quantas linhas possui o livro? Conte as quebras de linha (\n) utilizando substr_count().
+
+    print(" \033[1;31;40m8 - O livro tem ". substr_count ($livro, "\n") . " quebras de linha.\033[0m \n\n"); //<-- Mano eu tô com muita dificuldade pra entender a lógica disso eu só copiei do professor mds
+
+
+
+//9. Quantas vezes o nome Alice aparece no livro? Utilize substr_count() e exiba o resultado no formato: "Alice" aparece X vezes.
+
+    $numero_alices = substr_count ($livro, "Alice");
+
+             print (" \033[1;31;40m9 - \"Alice\" aparece $numero_alices vezes.\033[0m \n\n");
+
+
+
+//10. Realize dois novos testes de contagem:
+
+
+//a) Procure pela palavra alice em letras minúsculas diretamente no texto original.
+
+    $numero_alices = substr_count ($livro, "alice"); 
+            print (" \033[1;31;40m10 - A \"alice\" aparece $numero_alices vezes.\033[0m \n");
+
+
+//b) Converta todo o texto para letras minúsculas utilizando mb_strtolower() e procure novamente por alice.
+
+    $livro_Minusculizado = mb_strtolower ($livro);
+
+    $numero_alices = substr_count ($livro_Minusculizado, "alice");
+    print (" \033[1;31;40m10 - B \"alice\" aparece $numero_alices vezes.\033[0m \n");
+
+
+//Explique o que mudou entre os resultados e por quê.
+
+echo " \033[1;31;40m10 - O que mudou foi que o texto todo em minúsculo passa a ter a palavra alice também em letras minúscula, (resposta do professor kk mas eu entendi :) )\033[0m\n\n";
+
+
+
+//11. Quantas palavras terminam com o sufixo mente? Utilize substr_count() para realizar a contagem.
+
+            $sufixo_mente = substr_count ($livro, "mente"); 
+                    print (" \033[1;31;40m11 - \"mente\" aparece $sufixo_mente vezes.\033[0m\n\n");
+
+//Expressão regular <-- coisa do demonio, busca colocando delimitadores \b
+
+
+
+//12. Compare os resultados obtidos com substr_count() e preg_match_all('/\bpalavra\b/u', ...) para as palavras rei, gato e a, considerando o texto em letras minúsculas.
+
+        $quantidade_de_rei_substr = substr_count ($livro_Minusculizado, "rei");
+        $quantidade_de_rei_reg = preg_match_all ("/\brei\b/ui", $livro); //u pega caracteres especiais do português/ i ignora se é letra maiusculas ou minusculas
+        print (" \033[1;31;40m12 - Usando substr_count: $quantidade_de_rei_substr. Usando_preg_match_all: $quantidade_de_rei_reg\033[0m\n");
+
+
+        $quantidade_de_gato_substr = substr_count ($livro_Minusculizado, "gato");
+        $quantidade_de_gato_reg = preg_match_all ("/\bgato\b/ui", $livro); //u pega caracteres especiais do português/ i ignora se é letra maiusculas ou minusculas
+        print (" \033[1;31;40m12 - Usando substr_count: $quantidade_de_gato_substr. Usando_preg_match_all: $quantidade_de_gato_reg\033[0m\n");
+
+        $quantidade_de_a_substr = substr_count ($livro_Minusculizado, "a");
+        $quantidade_de_a_reg = preg_match_all ("/\ba\b/ui", $livro); //u pega caracteres especiais do português/ i ignora se é letra maiusculas ou minusculas
+        print (" \033[1;31;40m12 - Usando substr_count: $quantidade_de_a_substr. Usando_preg_match_all: $quantidade_de_a_reg\033[0m\n\n");
+
+
+        //toda vez que algo começa com p, é de pear, outra linguagem 
+
+
+
+//13. Conte quantas vezes cada um dos seguintes personagens é citado no livro:
+
+$personagens = [];
+
+//$personagens [0] = mb_substr_count ($livro, "chapeleiro");
+//array_push $personagens [] = mb_substr_count ($livro, "chapeleiro");
+//$personagens [] = mb_substr_count ($livro, "chapeleiro");
+
+$personagens['chapeleiro'] = mb_substr_count ($livro, "Chapeleiro");
+$personagens['coelho'] = mb_substr_count ($livro, "Coelho");
+$personagens['gato'] = mb_substr_count ($livro, "Gato");
+
+arsort ($personagens);
+
+foreach ($personagens as $key => $value) {
+
+        print (" \033[1;31;40m13 - " . str_pad($key, 15, " ") . $value . "\033[0m" . "\n");
+
+}
+
+
+//14. Identifique qual é a maior palavra presente no livro, considerando a quantidade de letras.
+
+        $livro_limpo = str_replace (["\n", "\t", ";", ".", ",", "!", "?"], " ", $livro);
+
+        $livro_explodido = explode (" ", $livro_limpo);
+
+        $maior_palavra = "";
+
+        foreach ($livro_explodido as $palavra) {
+
+            if (mb_strlen ($palavra) > mb_strlen ($maior_palavra))
+                $maior_palavra = $palavra;
+
+        }
+
+      print ("\n\033[1;31;40m\n 14 - A maior palavra é $maior_palavra.\033[0m\n\n");
+
+
+
+//15. Analise a pontuação do livro: ele é mais exclamativo ou interrogativo? Conte a quantidade de pontos de exclamação (!) e de interrogação (?) e compare os resultados.
+
+
+       $numero_de_exclamacoes = substr_count ($livro, "!");
+       $numero_de_interrogacoes = substr_count ($livro, "?");
+
+       if ($numero_de_interrogacoes > $numero_de_exclamacoes) {
+
+            echo (" \033[1;31;40m15 - O livro é mais interrogativo.\033[0m");
+       }
+       elseif ($numero_de_exclamacoes > $numero_de_interrogacoes) {
+
+            echo (" \033[1;31;40m15 - O livro é mais exclamativo.\033[0m");
+       }
+      
+       echo "\n \033[1;31;40m15 - O livro possui $numero_de_exclamacoes pontos de exclamacoes e $numero_de_interrogacoes pontos de interrogacoes.\033[0m";
